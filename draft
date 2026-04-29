@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>นัด Candidate บอร์ดประกันสังคมก้าวหน้า · 15 พ.ค. 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pridi:wght@200;400;500&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #d80043;
+    --red-light: #fff0f4;
+    --orange: #f26e25;
+    --orange-light: #fff5ee;
+    --text: #000000;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --bg: #FAFAF8;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pridi', serif;
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HEADER & LOGO */
+  .header {
+    background: var(--red);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.10);
+    pointer-events: none;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(242,110,37,0.20);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 32px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .custom-logo {
+    height: 48px; /* ปรับขนาดความสูงของโลโก้ได้ที่นี่ */
+    width: auto;
+    border-radius: 8px; /* ใส่ความโค้งมนให้กรอบรูปโลโก้ (ถ้ามีพื้นหลัง) */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .logo-text {
+    font-family: 'Prompt', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    color: white;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    font-family: 'Prompt', sans-serif;
+  }
+
+  .header h1 {
+    font-family: 'Prompt', sans-serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: white;
+  }
+
+  .header h1 span {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .meta-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .meta-item strong {
+    display: block;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  .section-label {
+    font-family: 'Prompt', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 82px;
+    top: 24px; bottom: 24px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0 24px;
+    padding: 20px 0;
+    position: relative;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .tl-item:nth-child(1) { animation-delay: 0.05s; }
+  .tl-item:nth-child(2) { animation-delay: 0.15s; }
+  .tl-item:nth-child(3) { animation-delay: 0.25s; }
+  .tl-item:nth-child(4) { animation-delay: 0.35s; }
+  .tl-item:nth-child(5) { animation-delay: 0.45s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tl-time {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 14px;
+    line-height: 1.4;
+  }
+
+  .tl-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    flex: 1;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .tl-body:hover {
+    border-color: #d8004344;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .tl-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    left: -6px;
+    top: 18px;
+    z-index: 2;
+    border: 2px solid var(--bg);
+  }
+
+  .dot-red { background: var(--red); }
+  .dot-orange { background: var(--orange); }
+  .dot-dark { background: #111; }
+  .dot-teal { background: #0D9488; }
+  .dot-gray { background: #9CA3AF; }
+
+  .tl-cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cat-red { color: var(--red); }
+  .cat-orange { color: var(--orange); }
+  .cat-dark { color: #111; }
+  .cat-teal { color: #0D9488; }
+  .cat-gray { color: var(--muted); }
+
+  .tl-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tl-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-orange { background: var(--orange-light); color: #b84d00; }
+  .badge-dark { background: #f0f0f0; color: #111; }
+  .badge-teal { background: #F0FDFA; color: #0D9488; }
+  .badge-gray { background: #F3F4F6; color: #4B5563; }
+
+  /* GOALS */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .goal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .goal-card:hover { border-color: #C0392B44; }
+
+  .goal-num {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--red);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Prompt', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .goal-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .footer strong { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 36px 20px 32px; }
+    .main { padding: 32px 20px; }
+    .timeline::before { left: 70px; }
+    .tl-item { grid-template-columns: 76px 1fr; }
+    .meta-row { gap: 16px; }
+    .goals-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrapper">
+      <a href="https://pic.in.th/image/logo.DDOVMa" target="_blank" style="display: flex;">
+        <img src="https://img2.pic.in.th/logod7b5861f37011f61.png" alt="logo" border="0" class="custom-logo">
+      </a>
+      <div class="logo-text">ประกันสังคมก้าวหน้า</div>
+    </div>
+    
+    <div class="tag">กิจกรรมเตรียมความพร้อม</div>
+    <h1>นัด <span>Candidate</span><br>บอร์ดประกันสังคม</h1>
+    <p style="color:rgba(255,255,255,0.65); font-size:15px; max-width:480px; margin-top:8px;">
+      เตรียมพร้อมสู่การเลือกตั้งบอร์ดประกันสังคม — เรียนรู้ระบบ วางแผนการสื่อสาร และกำหนดกลยุทธ์ร่วมกัน
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-icon">📅</div>
+        <div>
+          <strong>พฤหัสบดีที่ 15 พฤษภาคม 2569</strong>
+          <span>วันและวันที่จัดงาน</span>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">🕑</div>
+        <div>
+          <strong>14:00 – 17:00 น.</strong>
+          <span>ระยะเวลา 3 ชั่วโมง</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="section-label">ตารางกิจกรรม</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-time">14:00<br>14:15</div>
+      <div style="position:relative; display:flex; flex:1; gap:24px;">
+        <div class="tl-dot dot-gray"></div>
+        <div class="tl-body" style="flex:1;">
+          <div class="tl-cat cat-gray">เปิดงาน</div>
+          <div class="tl-title">ลงทะเบียน</div>
+          <div class="tl-desc">รับเอกสาร ลงทะเบียนผู้เข้าร่วม</div>
+          <span class="tl-badge badge-gray">นาย</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">14:15<br>15:15</div>
+      <div style="position:relative; display:flex; flex:1; gap:24px;">
+        <div class="tl-dot dot-red"></div>
+        <div class="tl-body" style="flex:1;">
+          <div class="tl-cat cat-red">บอร์ดเกม</div>
+          <div class="tl-title">มวลชนปฏิวัติ</div>
+          <div class="tl-desc">บอร์ดเกมเต็มรูปแบบ 60 นาที — เรียนรู้ระบบประกันสังคม สิทธิ์ และการเปลี่ยนแปลงผ่านการเล่น</div>
+          <span class="tl-badge badge-red">อ.จั๊ก</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">15:15<br>16:00</div>
+      <div style="position:relative; display:flex; flex:1; gap:24px;">
+        <div class="tl-dot dot-dark"></div>
+        <div class="tl-body" style="flex:1;">
+          <div class="tl-cat cat-dark">บรรยาย</div>
+          <div class="tl-title">หลักการพื้นฐานและระบบประกันสังคม</div>
+          <div class="tl-desc">โครงสร้างกองทุน รัฐสวัสดิการ และสิ่งที่ต้องเปลี่ยนแปลง</div>
+          <span class="tl-badge badge-dark">อ.จั๊ก</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">16:00<br>16:40</div>
+      <div style="position:relative; display:flex; flex:1; gap:24px;">
+        <div class="tl-dot dot-orange"></div>
+        <div class="tl-body" style="flex:1;">
+          <div class="tl-cat cat-orange">กลยุทธ์</div>
+          <div class="tl-title">แผนการเลือกตั้ง + แผนสื่อสารรายบุคคล</div>
+          <div class="tl-desc">นโยบาย จุดยืน เขตพื้นที่ กลุ่มเป้าหมาย และแผนสื่อ online/offline สำหรับแต่ละ candidate</div>
+          <span class="tl-badge badge-orange">อิง, แม็ก</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">16:40<br>17:00</div>
+      <div style="position:relative; display:flex; flex:1; gap:24px;">
+        <div class="tl-dot dot-teal"></div>
+        <div class="tl-body" style="flex:1;">
+          <div class="tl-cat cat-teal">ปิดงาน</div>
+          <div class="tl-title">สรุป / ขั้นตอนต่อไป / ถ่ายภาพร่วมกัน</div>
+          <div class="tl-desc">Q&amp;A สรุปเป้าหมาย กำหนดการติดตาม</div>
+          <span class="tl-badge badge-teal">นาย</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">เป้าหมายของวันนี้</div>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-num">1</div>
+      <div class="goal-text">ทุกคนเข้าใจหลักการพื้นฐานและโครงสร้างประกันสังคมไทย</div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-num">2</div>
+      <div class="goal-text">มีแผนการเลือกตั้งที่ชัดเจนในแต่ละเขตพื้นที่</div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-num">3</div>
+      <div class="goal-text">แต่ละ candidate มีแผนสื่อสารของตัวเองพร้อมใช้งาน</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <strong>ประกันสังคมก้าวหน้า</strong> · การเลือกตั้งบอร์ดประกันสังคม 2569<br>
+  <span style="font-size:12px;">เอกสารภายใน สำหรับทีมงานและ candidate เท่านั้น</span>
+</footer>
+
+</body>
+</html>
